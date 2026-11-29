@@ -7,7 +7,7 @@
 <title>✦</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Playpen+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Playpen+Sans+Arabic:wght@400;600&family=Aref+Ruqaa:wght@400;700&family=Dancing+Script:wght@500&display=swap" rel="stylesheet">
 <style>
 :root{ --beige:#efe2c6; --gold:#d9ad5f; --silver:#dfe4ee; }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -142,8 +142,8 @@ main{
   color:#1a2748;opacity:0;transition:opacity .9s ease;pointer-events:none;overflow:hidden;
 }
 .stage.t-text .sheetText{opacity:1}
-#paperText{font-family:'Playpen Sans Arabic','Aref Ruqaa','Segoe Print','Bradley Hand',cursive;font-size:19px;line-height:2.1;font-weight:400;white-space:pre-wrap}
-#paperFrom{margin-top:8px;color:#7a6a45;font-family:'Playpen Sans Arabic','Aref Ruqaa','Segoe Print',cursive;font-weight:400;font-size:15px}
+#paperText{font-family:'Dancing Script','Diwani Letter','Diwani Bent','Aref Ruqaa','Playpen Sans Arabic','Segoe Print','Bradley Hand',cursive;font-size:19px;line-height:2.1;font-weight:400;white-space:pre-wrap}
+#paperFrom{margin-top:8px;color:#7a6a45;font-family:'Dancing Script','Diwani Letter','Diwani Bent','Aref Ruqaa','Playpen Sans Arabic','Segoe Print',cursive;font-weight:400;font-size:15px}
 .closeBtn{
   position:absolute;left:50%;top:368px;translate:-50% 0;z-index:9;
   background:transparent;border:1px solid var(--gold);color:var(--gold);
@@ -158,7 +158,7 @@ main{
 }
 .hint{position:relative;width:100%;height:0;flex:none;z-index:5;pointer-events:none;transition:opacity .8s}
 .hint span{position:absolute;left:0;right:0;bottom:calc(var(--cw) * .05 + 6px);text-align:center;direction:rtl;
-  font-family:'Playpen Sans Arabic','Aref Ruqaa','Segoe Print',cursive;color:#1a2748;font-size:clamp(18px,calc(var(--cw) * .058),32px);animation:hintP 2.4s infinite ease-in-out}
+  font-family:'Dancing Script','Diwani Letter','Diwani Bent','Aref Ruqaa','Playpen Sans Arabic','Segoe Print',cursive;color:#1a2748;font-size:clamp(18px,calc(var(--cw) * .058),32px);animation:hintP 2.4s infinite ease-in-out}
 .hint.gone{opacity:0}
 @keyframes hintP{0%,100%{opacity:.55}50%{opacity:1}}
 #introWide{display:none;position:absolute;inset:0;width:100%;height:100%}
@@ -182,10 +182,13 @@ main{
 .letter.show{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
 .letter .lx{position:absolute;top:6px;left:8px;all:unset;position:absolute;top:6px;left:10px;width:32px;height:32px;line-height:30px;text-align:center;font-size:24px;color:#9a7a3c;cursor:pointer;border-radius:50%}
 .letter .lx:hover{background:rgba(154,122,60,.15)}
-#paperText{font-family:'Playpen Sans Arabic','Aref Ruqaa','Segoe Print','Bradley Hand',cursive;font-size:clamp(17px,calc(10px + 1.1vw),22px);line-height:2.15;font-weight:400;white-space:pre-wrap}
-#paperFrom{margin-top:12px;color:#7a6a45;font-family:'Playpen Sans Arabic','Aref Ruqaa','Segoe Print',cursive;font-size:19px;text-align:end}
+#paperText{font-family:'Dancing Script','Diwani Letter','Diwani Bent','Aref Ruqaa','Playpen Sans Arabic','Segoe Print','Bradley Hand',cursive;font-size:clamp(19px,calc(12px + 1.1vw),25px);line-height:2.2;font-weight:400;white-space:pre-wrap}
+#paperFrom{margin-top:12px;color:#7a6a45;font-family:'Dancing Script','Diwani Letter','Diwani Bent','Aref Ruqaa','Playpen Sans Arabic','Segoe Print',cursive;font-size:19px;text-align:start}
 #paperImg{display:none;width:100%;max-height:calc(88vh - 70px);max-height:calc(88svh - 70px);object-fit:contain;border-radius:3px;box-shadow:0 1px 4px rgba(0,0,0,.25)}
 #paperImg.on{display:block}
+.letter .ltr{all:unset;position:absolute;top:8px;right:10px;box-sizing:border-box;padding:3px 12px;border:1px solid #b79d68;border-radius:999px;color:#7a6a45;
+  font:600 13px/1.5 'Cairo',system-ui,sans-serif;cursor:pointer;background:rgba(255,255,255,.55)}
+.letter .ltr:hover{background:rgba(217,173,95,.28)}
 
 #loader{position:fixed;inset:0;z-index:200;background:#fff;display:flex;align-items:center;justify-content:center;transition:opacity .8s}
 #loader.done{opacity:0;pointer-events:none}
@@ -246,6 +249,11 @@ main{
         <rect x="-300" y="-300" width="1200" height="1300" fill="#fff"/>
         <g id="bites" fill="#000"></g>
       </mask>
+      <!-- envelopes are only visible through the bite holes in the frosting -->
+      <mask id="envMask" maskUnits="userSpaceOnUse" x="-300" y="-300" width="1200" height="1300">
+        <rect x="-300" y="-300" width="1200" height="1300" fill="#000"/>
+        <g id="envMaskG" fill="#fff"></g>
+      </mask>
       <!-- inner layer (the sponge): eaten second -->
       <mask id="innerMask" maskUnits="userSpaceOnUse" x="-300" y="-300" width="1200" height="1300">
         <rect x="-300" y="-300" width="1200" height="1300" fill="#fff"/>
@@ -275,7 +283,7 @@ main{
         </g>
 
         <!-- the envelopes hide between the inside and the frosting -->
-        <g id="envLayer"></g>
+        <g id="envLayer" mask="url(#envMask)"></g>
 
         <!-- cut edge of the frosting -->
         <g id="rimWrap" class="fade" mask="url(#silMask)"><rect x="0" y="0" width="714" height="770" fill="#23488a" mask="url(#rimMask)"/></g>
@@ -324,7 +332,7 @@ main{
 
     <button class="closeBtn" id="closeNoteOld" aria-label="x" style="display:none">×</button>
   </div>
-  <div class="letter" id="letter"><button class="lx" id="closeNote" aria-label="إغلاق">×</button><img id="paperImg" alt="" draggable="false"><div id="paperText"></div><div id="paperFrom"></div></div>
+  <div class="letter" id="letter"><button class="ltr" id="trBtn" type="button"></button><button class="lx" id="closeNote" aria-label="إغلاق">×</button><img id="paperImg" alt="" draggable="false"><div id="paperText"></div><div id="paperFrom"></div></div>
 </div>
 
 <script>
@@ -348,7 +356,20 @@ const MESSAGES = [
   "from": "يوكا",
   "text": "أهلاً تيتشو، أتمنى أن تكون المفاجأة قد نالت إعجابك.\nلقد أصبحتِ شخصاً راشداً الآن، ولعل الأمور لن تسير بالسهولة نفسها التي كانت تسير عليها من قبل، لذا أريدك أن تعلمي أنني سأكون هنا دائماً إن احتجتني في أي وقت وفي أي حين.\nأدعو الله أن يهبك دوام الصحة والعافية (العافية وليس ال🔥) وأن يكتب لك التوفيق في كل أمورك"
  },
- {"from": "شون", "text": "تيتشو العزيز\nاربع سنوات مضت بسرعة وشفتك بتكبر قدامي \"مجازيا\"..لسا بذكر اول مرة شفتك فيها \"مجازيا\" كنت صغنون وبريء لكن بشخصيتك قادر تجمع كل الجروب حولك ويسمعو لأكثر قصة عشوائية ولا منطقية بكل حماس..كنت اشوفك دائما شخص مميز ومختلف وكنت حرفيا انط من الفرحة لما تكون موجود \"مش مجازيا\"..والحين كبرت وبقيت بالغ عاقل راشد مسؤول ولو عملت اي جريمة بتتحبس قانونياً زي اي مجرم..انا فخور بيك جدا..ء..ء.عشانك كبرت وكذا..واتمنالك الكثير من السنوات اللي تحقق فيها كل امنياتك وتبني ذكريات حلوة..انا ممتن جدا انك جزء من حياتي وبالنسبة ليا انت البطريق البيبي الصغير مهما كبرت وبقلبي رح تبقى دائماً ديناصور اكل سندويشة بالجبن 🤍"}
+ {
+  "from": "شون",
+  "text": "تيتشو العزيز\nاربع سنوات مضت بسرعة وشفتك بتكبر قدامي \"مجازيا\"..لسا بذكر اول مرة شفتك فيها \"مجازيا\" كنت صغنون وبريء لكن بشخصيتك قادر تجمع كل الجروب حولك ويسمعو لأكثر قصة عشوائية ولا منطقية بكل حماس..كنت اشوفك دائما شخص مميز ومختلف وكنت حرفيا انط من الفرحة لما تكون موجود \"مش مجازيا\"..والحين كبرت وبقيت بالغ عاقل راشد مسؤول ولو عملت اي جريمة بتتحبس قانونياً زي اي مجرم..انا فخور بيك جدا..ء..ء.عشانك كبرت وكذا..واتمنالك الكثير من السنوات اللي تحقق فيها كل امنياتك وتبني ذكريات حلوة..انا ممتن جدا انك جزء من حياتي وبالنسبة ليا انت البطريق البيبي الصغير مهما كبرت وبقلبي رح تبقى دائماً ديناصور اكل سندويشة بالجبن 🤍"
+ },
+ {
+  "from": "kai",
+  "text": "happy teicho's day.\n\nhope you have a wonderful year ahead, full of happiness, success w good memories. we've known each other for quite a while, and I'm genuinely glad we've shared all these moments together.\nhope life treats you kindly, that you get to achieve everything bghito, n that you always find something to smile abt. wishing you nothing but the best.",
+  "tr": "عيد تيتشو سعيد.\n\nأتمنى لكِ عاماً رائعاً قادماً مليئاً بالسعادة والنجاح والذكريات الجميلة. نعرف بعضنا منذ فترة طويلة، ويسعدني حقاً أننا تشاركنا كل هذه اللحظات معاً.\nأتمنى أن تعاملك الحياة بلطف، وأن تحققي كل ما تريدين، وأن تجدي دائماً ما يجعلك تبتسمين. أتمنى لكِ كل الخير.",
+  "lang": "en"
+ },
+ {
+  "from": "ياكو",
+  "text": "عزيزتي محبوبتي جميلتي ربيعة وفي نفس الوقت زوجي الجانم كوجام الجميل تيتش\nما ادري من وين أبدأ فالمقدمات الغزلية الطللية مش اختصاصي ، في مثل هذا اليوم الجميل قبل 18عاما نزلت الى هذه الارض لتكوني روحا فيها لكنكِ خدعتهم و كنت ملاكا ، اليوم رسميا اصبحت انسان بالغ جميل جداً !!\nهناك مقولة احبها وأؤمن بها ،تقول «هناك أشخاصٌ يحملون من الشمس دفءَها، ومن القمر سكينته، فلا تدري أتحبّ فيهم نورهم أم طمأنينة حضورهم.»\nوانا متأكدة ان من قالها كان يقصدك انت تماما\nلا اعرف كيف اصف لكنكِ مزيج جميل بين الشمس و القمر ،لا تسأل كيف بس دا احساسي كذا انت حيوية funny و مرحة كالشمس بس عندك ذاك الجانب الهادىء ليس هادىء لكن لا ادري فيك شيء من السكينة المريحة كالقمر لذا انا متأكدة انك ابنة الشمس والقمر بس معنديش دليل\nأتمنى لك عمرا جديدا جميلا جدا وارجوا لأمنياتك كلها ان تصبح واقعا لا مجرد أحلام لأنك حقا شخص يستاهل كل خير وكل ما هو جميل فذي الحياة\nعيد ميلاد سعيد ❕🌻💋💋\n\nمن زوجتك الجميلة  الي تحبك جدن جدن 💋💋"
+ }
 ];
 /* ===================== */
 
@@ -371,7 +392,7 @@ const R1 = 80, R2 = 94;                              // bite size: frosting / in
 const ES = 1.8;                                      // envelope size
 const RING = { x: 315, y: 250, rx: 165, ry: 105 };   // candle ring on the top of the cake
 const COUNT = 18;
-const HIDE = [[546,197],[110,402],[442,655],[298,88],[551,440]];                                // where the envelopes hide (cake pixels)
+const HIDE = [[546,197],[110,402],[442,655],[298,88],[551,440],[132,593],[113,209]];                                // where the envelopes hide (cake pixels)
 let LAND = [], BG = null;
 const WIDEQ = matchMedia('(min-aspect-ratio: 11/10)');
 function applyMode(){
@@ -571,6 +592,7 @@ function cutHole(group, p, R, outer){
   const poly = pts.map(q => [p.x + q[0], p.y + q[1]]);
   if (outer){                                   // frosting: leave a thin cut edge around the hole
     el('path', {d: blobPath(p, pts, 1)}, $('rimW'));
+    el('path', {d: blobPath(p, pts, 1)}, $('envMaskG'));
     el('path', {d: blobPath(p, pts, 0.945)}, $('rimB'));
   } else {                                      // sponge eaten: no frosting edge there any more
     el('path', {d: blobPath(p, pts, 1.02)}, $('rimB2'));
@@ -713,7 +735,8 @@ function showMessage(i){
   $('letter').classList.remove('show'); $('letter').scrollTop = 0; $('stage').classList.remove('hide');
   t.textContent = m.text || ''; t.dir = 'auto'; t.style.display = m.text ? '' : 'none';
   pi.classList.toggle('on', !!m.img); if (m.img) pi.src = m.img;
-  $('paperFrom').textContent = m.from ? '— ' + m.from : ''; $('paperFrom').style.display = m.from ? '' : 'none';
+  CUR = i; TR = false; renderLetter();
+  $('paperFrom').dir = 'auto'; $('paperFrom').textContent = m.from ? '— ' + m.from : ''; $('paperFrom').style.display = m.from ? '' : 'none';
   const st = $('stage');
   noteTimers.forEach(clearTimeout); noteTimers = [];
   st.className = 'stage';
@@ -734,6 +757,15 @@ function closeNote(){
     setTimeout(() => { confetti(); finish(); }, 350);
   }
 }
+let CUR = 0, TR = false;
+function renderLetter(){
+  const m = MSGS[CUR], t = $('paperText'), pi = $('paperImg'), tr = TR && !!m.tr;
+  t.textContent = tr ? m.tr : (m.text || ''); t.dir = 'auto'; t.style.display = (tr || m.text) ? '' : 'none';
+  pi.classList.toggle('on', !!m.img && !tr);
+  $('trBtn').textContent = tr ? (m.lang === 'ar' ? 'عربي' : 'English') : (m.lang === 'ar' ? 'English' : 'عربي');
+  $('trBtn').style.display = m.tr ? '' : 'none';
+}
+$('trBtn').addEventListener('click', () => { TR = !TR; renderLetter(); $('letter').scrollTop = 0; });
 $('closeNote').addEventListener('click', closeNote);
 $('overlay').addEventListener('pointerdown', e => { if (e.target === $('overlay')) closeNote(); });
 
